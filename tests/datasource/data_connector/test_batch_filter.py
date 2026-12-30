@@ -71,6 +71,12 @@ from great_expectations.datasource.fluent.data_connector.batch_filter import (
             [1, 4],
             id="batch_slice: tuple; (start, stop, step)",
         ),
+        pytest.param({"index": [-1]}, slice(-1, None), [9], id="batch_slice: list [-1]"),
+        pytest.param({"index": (-1,)}, slice(-1, None), [9], id="batch_slice: tuple (-1,)"),
+        pytest.param({"index": [-2]}, slice(-3, -2), [7], id="batch_slice: list [-2]"),
+        pytest.param({"index": [0]}, slice(-1, 0), [], id="batch_slice: list [0]"),
+        pytest.param({"index": [1]}, slice(0, 1), [0], id="batch_slice: list [1]"),
+        pytest.param({"index": (3,)}, slice(2, 3), [2], id="batch_slice: tuple (3,)"),
         pytest.param(
             {
                 "index": 0,
